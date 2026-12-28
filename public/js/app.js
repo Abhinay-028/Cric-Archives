@@ -415,7 +415,7 @@
       .map((a) => `${a.label}: ${a.profile_url}`);
     el("printFooterNote").textContent = verifiedLinks.length
       ? `Verified profiles — ${verifiedLinks.join(" | ")}`
-      : `Total shown: ${stats.matches} match(es) (${stats.verified_matches} verified, ${stats.manual_matches} manual). Generated from github.com/Abhinay-028/cricket-portfolio.`;
+      : `Total shown: ${stats.matches} match(es) (${stats.verified_matches} verified, ${stats.manual_matches} manual). Generated from github.com/Abhinay-028/CricArchives.`;
   }
 
   function jumpToMatch(uid) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Multi-account CricHeroes sync worker for Abhinay-028/cricket-portfolio.
+Multi-account CricHeroes sync worker for Abhinay-028/CricArchives.
 
 - Pulls only Abhinay's personal match line (no full scorecards stored).
 - Handles up to 3 CricHeroes accounts with multiple display-name aliases.
@@ -787,7 +787,7 @@ def post_sync_results(api_base: str, sync_secret: str, matches: list[dict[str, A
     if requests is None:
         raise RuntimeError("requests package is required. Run: pip install -r scripts/requirements.txt")
     run_id = os.environ.get("GITHUB_RUN_ID", "")
-    repo = os.environ.get("GITHUB_REPOSITORY", "Abhinay-028/cricket-portfolio")
+    repo = os.environ.get("GITHUB_REPOSITORY", "Abhinay-028/CricArchives")
     run_url = f"https://github.com/{repo}/actions/runs/{run_id}" if run_id else None
 
     url = f"{api_base.rstrip('/')}/api/sync"
