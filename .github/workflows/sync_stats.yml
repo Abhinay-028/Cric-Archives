@@ -1,0 +1,40 @@
+name: Sync CricHeroes Stats
+
+on:
+  workflow_dispatch: # Triggered by the /admin "Sync CricHeroes Now" button (or manual run)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cricheroes-sync
+  cancel-in-progress: false # Let an active sync finish cleanly instead of aborting on double-tap
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright and Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libatomic1
+          python -m pip install --upgrade pip
+          python -m pip install -r scripts/requirements.txt
+          python -m playwright install chromium --with-deps
+
+      - name: Sync CricHeroes accounts to Cloudflare Worker D1
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          SYNC_SECRET: ${{ secrets.SYNC_SECRET }}
+          CRICHEROES_PROFILES_JSON: ${{ secrets.CRICHEROES_PROFILES_JSON }}
+        run: python scripts/sync_cricheroes.py

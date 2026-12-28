@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Console — Abhinay Cricket Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/mark.svg" alt="">
+        <span>Abhinay<small>Admin Console</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost">← View Portfolio</a>
+        <button type="button" class="btn" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-shell">
+    <!-- Login Gate -->
+    <section id="loginView">
+      <div class="login-card">
+        <h1>Admin Sign In</h1>
+        <p>Enter your Worker <code>ADMIN_KEY</code> secret to trigger CricHeroes syncs, log matches from other scoring apps, and edit your profile.</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="adminKeyInput">Admin Passcode</label>
+            <input type="password" id="adminKeyInput" autocomplete="current-password" placeholder="Enter ADMIN_KEY" required>
+          </div>
+          <div style="margin:0.8rem 0 1rem;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="rememberKey">
+              Remember on this device
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Console</button>
+          <div id="loginMsg" class="msg-box err hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Authenticated Console -->
+    <section id="adminView" class="hidden">
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="active" data-tab="sync">Sync &amp; Overview</button>
+        <button type="button" data-tab="matches">Matches &amp; Manual Entry</button>
+        <button type="button" data-tab="profile">Profile &amp; CricHeroes Accounts</button>
+      </div>
+
+      <!-- TAB 1: SYNC -->
+      <div id="tab-sync">
+        <div class="sync-hero">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;">On-Demand CricHeroes Sync</h2>
+            <div class="sync-status-line">
+              <span class="pill" id="syncStatusPill">Idle</span>
+              <span>Triggers GitHub Actions + Playwright across your enabled CricHeroes accounts and writes new lines straight to D1.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <a id="syncRunLink" class="btn hidden" target="_blank" rel="noopener noreferrer">Open Run Log ↗</a>
+            <button type="button" class="btn btn-primary" id="syncNowBtn">Sync CricHeroes Now</button>
+            <button type="button" class="btn" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn" id="exportBtn">Export JSON Backup</button>
+          </div>
+        </div>
+        <div id="syncMsg" class="msg-box ok hidden" style="margin-bottom:1rem;"></div>
+
+        <div class="panel">
+          <h2>Connected CricHeroes Accounts (3 Slots)</h2>
+          <p class="panel-sub">Update URLs and display-name aliases inside the <strong>Profile &amp; CricHeroes Accounts</strong> tab — the Playwright worker reads them automatically.</p>
+          <div class="accounts-grid" id="accountsOverview"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Recent Sync History</h2>
+          <p class="panel-sub">Blocked or failed runs are logged here without deleting or overwriting existing matches.</p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Time (UTC)</th>
+                  <th>Account</th>
+                  <th>Status</th>
+                  <th>Found / Added / Upd</th>
+                  <th>Note</th>
+                  <th>Log</th>
+                </tr>
+              </thead>
+              <tbody id="syncRunsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MATCHES -->
+      <div id="tab-matches" class="hidden">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <div>
+              <h2 id="matchFormTitle">Add Match Performance</h2>
+              <p class="panel-sub" style="margin-bottom:0;">Leave optional fields blank when a secondary scoring app didn't record them — they stay <code>NULL</code>, not <code>0</code>.</p>
+            </div>
+            <button type="button" class="btn hidden" id="cancelEditBtn">Cancel Edit</button>
+          </div>
+
+          <form id="matchForm" style="margin-top:1rem;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fDate">Match Date *</label>
+                <input type="date" id="fDate" required>
+              </div>
+              <div class="field span-2">
+                <label for="fOpponent">Opponent *</label>
+                <input type="text" id="fOpponent" placeholder="e.g. Coastal CC XI" required>
+              </div>
+
+              <div class="field">
+                <label for="fSource">Source</label>
+                <select id="fSource">
+                  <option value="manual">Manual / Other App</option>
+                  <option value="cricheroes_1">CricHeroes Account 1</option>
+                  <option value="cricheroes_2">CricHeroes Account 2</option>
+                  <option value="cricheroes_3">CricHeroes Account 3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAppName">Scoring App</label>
+                <select id="fAppName">
+                  <option value="Local Scorebook">Local Scorebook</option>
+                  <option value="CricClubs">CricClubs</option>
+                  <option value="Stumps">Stumps</option>
+                  <option value="Cricketer">Cricketer</option>
+                  <option value="CricHeroes">CricHeroes</option>
+                  <option value="Other">Other…</option>
+                </select>
+              </div>
+              <div class="field hidden" id="fAppCustomWrap">
+                <label for="fAppCustom">Custom App Name</label>
+                <input type="text" id="fAppCustom" placeholder="App name">
+              </div>
+
+              <div class="field">
+                <label for="fTournament">Tournament / Series</label>
+                <input type="text" id="fTournament" placeholder="e.g. RPL 2027">
+              </div>
+              <div class="field">
+                <label for="fVenue">Venue</label>
+                <input type="text" id="fVenue" placeholder="e.g. REC Ground">
+              </div>
+              <div class="field">
+                <label for="fProofUrl">Scorecard URL (optional)</label>
+                <input type="url" id="fProofUrl" placeholder="https://...">
+              </div>
+
+              <div class="field">
+                <label for="fBallType">Ball Type</label>
+                <select id="fBallType">
+                  <option value="leather">Leather</option>
+                  <option value="tennis">Tennis</option>
+                  <option value="soft">Soft</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fLevel">Level</label>
+                <select id="fLevel">
+                  <option value="university">University</option>
+                  <option value="club">Club</option>
+                  <option value="college">College</option>
+                  <option value="friendly">Friendly</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fFormat">Format</label>
+                <select id="fFormat">
+                  <option value="T20">T20</option>
+                  <option value="One-Day">One-Day</option>
+                  <option value="Custom">Custom</option>
+                  <option value="Multi-Day">Multi-Day</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="fResult">Result</label>
+                <select id="fResult">
+                  <option value="">Not specified</option>
+                  <option value="W">Won (W)</option>
+                  <option value="L">Lost (L)</option>
+                  <option value="T">Tied (T)</option>
+                  <option value="NR">No Result (NR)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fTag">Highlight Pin</label>
+                <select id="fTag">
+                  <option value="">None</option>
+                  <option value="best_spell">Best Spell</option>
+                  <option value="milestone">Milestone</option>
+                  <option value="lesson">Lesson / Takeaway</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fCatches">Catches / Run Outs / Stumpings</label>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.4rem;">
+                  <input type="number" min="0" max="20" id="fCatches" placeholder="C" title="Catches" value="0">
+                  <input type="number" min="0" max="10" id="fRunOuts" placeholder="RO" title="Run outs" value="0">
+                  <input type="number" min="0" max="10" id="fStumpings" placeholder="ST" title="Stumpings" value="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Bowling sub-block -->
+            <div class="sub-block">
+              <div class="sub-block-head">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="fBowled" checked>
+                  Bowled in this match
+                </label>
+                <span class="field-hint num" id="oversBallHint">Accepts .0 to .5 (rejects .6–.9)</span>
+              </div>
+              <div class="form-grid" id="bowlingFields">
+                <div class="field">
+                  <label for="fOvers">Overs Bowled *</label>
+                  <input type="text" id="fOvers" placeholder="e.g. 3.4" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="fRunsConceded">Runs Conceded *</label>
+                  <input type="number" min="0" max="500" id="fRunsConceded" placeholder="0">
+                </div>
+                <div class="field">
+                  <label for="fWickets">Wickets *</label>
+                  <input type="number" min="0" max="10" id="fWickets" placeholder="0">
+                </div>
+                <div class="field">
+                  <label for="fMaidens">Maidens</label>
+                  <input type="number" min="0" max="100" id="fMaidens" placeholder="0">
+                </div>
+                <div class="field">
+                  <label for="fDotBalls">Dot Balls (blank = NULL)</label>
+                  <input type="number" min="0" max="600" id="fDotBalls" placeholder="Optional">
+                </div>
+                <div class="field">
+                  <label>4s / 6s Conceded (blank = NULL)</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
+                    <input type="number" min="0" max="125" id="f4c" placeholder="4s">
+                    <input type="number" min="0" max="85" id="f6c" placeholder="6s">
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Wides / No-Balls (blank = NULL)</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
+                    <input type="number" min="0" max="100" id="fWides" placeholder="WD">
+                    <input type="number" min="0" max="100" id="fNoBalls" placeholder="NB">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Batting sub-block -->
+            <div class="sub-block">
+              <div class="sub-block-head">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="fBatted" checked>
+                  Batted in this match
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="fNotOut">
+                  Not out (*)
+                </label>
+              </div>
+              <div class="form-grid" id="battingFields">
+                <div class="field">
+                  <label for="fRuns">Runs Scored *</label>
+                  <input type="number" min="0" max="500" id="fRuns" placeholder="0">
+                </div>
+                <div class="field">
+                  <label for="fBallsFaced">Balls Faced (blank = NULL)</label>
+                  <input type="number" min="0" max="1000" id="fBallsFaced" placeholder="Optional">
+                </div>
+                <div class="field">
+                  <label for="fDismissal">Dismissal</label>
+                  <input type="text" id="fDismissal" placeholder="e.g. not out, c mid-off, lbw">
+                </div>
+                <div class="field">
+                  <label>Fours / Sixes (blank = NULL)</label>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
+                    <input type="number" min="0" max="125" id="f4s" placeholder="4s">
+                    <input type="number" min="0" max="85" id="f6s" placeholder="6s">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Humanized Note & Photo -->
+            <div class="form-grid-2" style="margin-top:0.85rem;">
+              <div class="field span-full">
+                <label for="fNote">Match Diary Note (surface, plan, turning point)</label>
+                <textarea id="fNote" placeholder="1–2 natural lines from the match…"></textarea>
+              </div>
+              <div class="field">
+                <label for="fPhotoUrl">Match Photo URL (optional)</label>
+                <input type="url" id="fPhotoUrl" placeholder="https://...">
+              </div>
+              <div class="field">
+                <label for="fPhotoCaption">Photo Caption</label>
+                <input type="text" id="fPhotoCaption" placeholder="Ground · Month Year">
+              </div>
+            </div>
+
+            <div class="preview-line num" id="livePreviewLine">Preview: …</div>
+
+            <div style="margin-top:0.9rem;display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="saveMatchBtn">Save Match to D1</button>
+              <label class="checkbox-row hidden" id="fForceWrap">
+                <input type="checkbox" id="fForce">
+                Save anyway (bypass duplicate warning)
+              </label>
+            </div>
+            <div id="matchMsg" class="msg-box ok hidden"></div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>All Stored Matches</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Opponent</th>
+                  <th>Bowling</th>
+                  <th>Batting</th>
+                  <th>Source</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminMatchesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PROFILE & ACCOUNTS -->
+      <div id="tab-profile" class="hidden">
+        <div class="panel">
+          <h2>Player Identity &amp; Bio</h2>
+          <p class="panel-sub">Update your bowling arm, batting hand, motto, or bio anytime without touching code.</p>
+          <form id="profileForm">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="pFullName">Full Name</label>
+                <input type="text" id="pFullName" required>
+              </div>
+              <div class="field">
+                <label for="pRole">Role</label>
+                <input type="text" id="pRole" placeholder="Spinner">
+              </div>
+              <div class="field">
+                <label for="pBowlingStyle">Bowling Style</label>
+                <input type="text" id="pBowlingStyle" placeholder="e.g. Right-arm off-spin / Leg-spin">
+              </div>
+              <div class="field">
+                <label for="pBattingHand">Batting Hand</label>
+                <input type="text" id="pBattingHand" placeholder="e.g. Right-hand bat">
+              </div>
+              <div class="field">
+                <label for="pLocation">Location</label>
+                <input type="text" id="pLocation">
+              </div>
+              <div class="field">
+                <label for="pInstitution">Institution</label>
+                <input type="text" id="pInstitution">
+              </div>
+              <div class="field span-full">
+                <label for="pBio">Bio (plain, grounded player voice)</label>
+                <textarea id="pBio"></textarea>
+              </div>
+              <div class="field span-full">
+                <label for="pMotto">1-Line Motto (optional)</label>
+                <input type="text" id="pMotto" placeholder="Leave blank if you prefer understated">
+              </div>
+              <div class="field">
+                <label for="pAvatarUrl">Avatar Photo URL (optional)</label>
+                <input type="url" id="pAvatarUrl" placeholder="https://...">
+              </div>
+              <div class="field">
+                <label for="pGithubUrl">GitHub URL</label>
+                <input type="url" id="pGithubUrl">
+              </div>
+              <div class="field">
+                <label for="pLinkedinUrl">LinkedIn URL (optional)</label>
+                <input type="url" id="pLinkedinUrl" placeholder="https://linkedin.com/in/...">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.9rem;">Save Profile</button>
+            <div id="profileMsg" class="msg-box ok hidden"></div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>3 CricHeroes Accounts</h2>
+          <p class="panel-sub">Add each public profile link and exact display name(s) used on scorecards. Saved directly in D1 and fetched automatically on sync.</p>
+          <form id="accountsForm">
+            <div id="accountsFormList"></div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.9rem;">Save CricHeroes Accounts</button>
+            <div id="accountsMsg" class="msg-box ok hidden"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/stats-core.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

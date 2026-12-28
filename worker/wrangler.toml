@@ -1,0 +1,24 @@
+name = "cricket-portfolio-api"
+main = "src/index.js"
+compatibility_date = "2026-03-10"
+
+# Update ALLOWED_ORIGINS after deploying Cloudflare Pages (comma-separated, no trailing slash).
+# Example: "https://cricket-portfolio.pages.dev,http://localhost:8788"
+[vars]
+ALLOWED_ORIGINS = "*"
+GH_OWNER = "Abhinay-028"
+GH_REPO = "cricket-portfolio"
+GH_WORKFLOW = "sync_stats.yml"
+GH_BRANCH = "main"
+
+# Replace database_id with the ID printed when you run:
+#   npx wrangler d1 create cricket-portfolio-db
+[[d1_databases]]
+binding = "DB"
+database_name = "cricket-portfolio-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Set these three encrypted secrets (do NOT put secrets in this file):
+#   npx wrangler secret put ADMIN_KEY
+#   npx wrangler secret put SYNC_SECRET
+#   npx wrangler secret put GITHUB_DISPATCH_TOKEN

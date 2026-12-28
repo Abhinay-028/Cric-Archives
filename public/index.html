@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puranam Abhinay — Cricket Portfolio</title>
+  <meta name="description" content="Competitive cricket performance log and verified CricHeroes stats portfolio for Puranam Abhinay.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="assets/mark.svg" alt="">
+        <span>Abhinay<small>Cricket Profile</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#charts">Charts</a>
+        <a href="#matches">Match Log</a>
+        <a href="#journey">Journey</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn" id="printCvBtn">Print 1-Page CV</button>
+        <a href="admin.html" class="btn btn-ghost">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="preview-banner hidden" id="previewBanner" role="status">
+    <div class="container preview-banner-inner">
+      <span id="previewText">Preview mode: displaying sample matches.</span>
+      <a href="admin.html" class="pill pill-accent">Open Admin Setup →</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Identity Strip -->
+    <section class="identity">
+      <div class="container">
+        <div class="identity-card">
+          <div class="avatar-frame" id="avatarBox">
+            <span class="avatar-initials">PA</span>
+          </div>
+          <div>
+            <div class="identity-top">
+              <div>
+                <h1 class="identity-name" id="playerName">Puranam Abhinay</h1>
+                <div class="identity-meta" id="playerMeta">
+                  <span>Spinner</span>
+                  <span>Raghu Engineering College · B.Tech CSE (AI &amp; ML)</span>
+                  <span>Gajuwaka, Visakhapatnam</span>
+                </div>
+              </div>
+              <span class="freshness-chip" id="freshnessChip">
+                <span class="freshness-dot"></span>Loading…
+              </span>
+            </div>
+            <p class="identity-bio" id="playerBio"></p>
+            <p class="identity-motto hidden" id="playerMotto"></p>
+            <div class="identity-badges" id="identityBadges"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Interactive Filter Bar -->
+    <div class="filters-wrap">
+      <div class="container filters-bar">
+        <div class="segmented" id="ballSegmented" role="group" aria-label="Ball type">
+          <button type="button" data-ball="leather" class="active">Leather</button>
+          <button type="button" data-ball="tennis">Tennis</button>
+          <button type="button" data-ball="all">All</button>
+        </div>
+
+        <select class="filter-select" id="filterLevel" aria-label="Filter by competition level">
+          <option value="all">All levels</option>
+          <option value="university">University</option>
+          <option value="club">Club</option>
+          <option value="college">College</option>
+          <option value="friendly">Friendly</option>
+        </select>
+
+        <select class="filter-select" id="filterFormat" aria-label="Filter by format">
+          <option value="all">All formats</option>
+          <option value="T20">T20</option>
+          <option value="One-Day">One-Day</option>
+          <option value="Custom">Custom</option>
+          <option value="Multi-Day">Multi-Day</option>
+        </select>
+
+        <select class="filter-select" id="filterSeason" aria-label="Filter by season">
+          <option value="all">All-time</option>
+        </select>
+
+        <button type="button" class="toggle-chip" id="verifiedToggle" aria-pressed="false">
+          ✓ Verified Links Only
+        </button>
+
+        <div class="filter-meta">
+          <span class="num" id="filterCount">Loading…</span>
+          <button type="button" class="btn btn-ghost" style="padding:0.28rem 0.55rem;font-size:0.78rem;" id="resetFiltersBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Honest KPIs -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Career Numbers</h2>
+          <p class="section-sub">Recomputed from raw integer balls and runs — never averages of averages.</p>
+        </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3 Meaningful Charts -->
+    <section class="section charts-section" id="charts">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Bowling Form &amp; Consistency</h2>
+          <p class="section-sub">Click any match bar to jump straight to that spell below.</p>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Recent Form (last 12 matches)</h3>
+              <span>Wickets &amp; economy per match</span>
+            </div>
+            <div class="chart-canvas" id="formChart"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>Economy Buckets</h3>
+              <span>Consistency proof</span>
+            </div>
+            <div id="econBuckets"></div>
+          </div>
+
+          <div class="chart-card full">
+            <div class="chart-head">
+              <h3>Cumulative Wickets Progression</h3>
+              <span>Yellow dots highlight milestones &amp; best spells</span>
+            </div>
+            <div class="chart-canvas" id="cumulativeChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expandable Personal Match Log -->
+    <section class="section" id="matches">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">My Match Log</h2>
+          <p class="section-sub">Personal appearance lines only — tap any match for notes, extras, and proof link.</p>
+        </div>
+
+        <div class="log-controls">
+          <input type="search" class="search-input" id="searchInput" placeholder="Search opponent, tournament, venue, or note…">
+          <select class="filter-select" id="filterTag" aria-label="Filter by highlight tag">
+            <option value="all">All highlights</option>
+            <option value="best_spell">Best Spells</option>
+            <option value="milestone">Milestones</option>
+            <option value="lesson">Lessons</option>
+          </select>
+          <select class="filter-select" id="sortSelect" aria-label="Sort matches">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="best_bowling">Best bowling</option>
+            <option value="best_econ">Best economy</option>
+            <option value="highest_score">Highest score</option>
+          </select>
+        </div>
+
+        <div class="match-list" id="matchList"></div>
+
+        <!-- Print-only compact table for 1-page B&W Cricket CV -->
+        <div class="print-only">
+          <p style="margin:6pt 0 2pt;font-size:8pt;" id="printFilterSummary"></p>
+          <table class="print-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Opponent &amp; Level</th>
+                <th>Bowling</th>
+                <th>Batting</th>
+                <th>Fielding</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="printMatchesBody"></tbody>
+          </table>
+          <p style="margin:6pt 0 0;font-size:7.5pt;" id="printFooterNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Chapters Timeline -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Playing Journey</h2>
+          <p class="section-sub">Documented milestones across club, university, and college cricket.</p>
+        </div>
+        <div class="timeline" id="timelineGrid"></div>
+      </div>
+    </section>
+
+    <!-- Methodology Transparency -->
+    <section class="section method-section">
+      <div class="container">
+        <details class="method-card">
+          <summary>How totals are combined &amp; verified</summary>
+          <div class="method-grid">
+            <div>
+              <strong>Integer Ball Arithmetic</strong>
+              Every spell stores exact legal balls bowled (<span class="num">3.4 + 2.5 = 22 + 17 = 39</span> balls = <span class="num">6.3</span> overs, never <span class="num">5.9</span>).
+            </div>
+            <div>
+              <strong>Strict NULL vs 0</strong>
+              When a secondary scoring app skips dot balls or balls faced, those fields stay empty (<span class="num">NULL</span>) and coverage is shown explicitly.
+            </div>
+            <div>
+              <strong>Leather vs Tennis Separate</strong>
+              The default view filters to leather-ball matches so tennis-ball games never skew competitive ratios.
+            </div>
+            <div>
+              <strong>Cross-Account Deduplication</strong>
+              Matches appearing across multiple CricHeroes accounts or manual logs collapse to one row, preferring the verified CricHeroes scorecard link while keeping diary notes.
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built and maintained by Puranam Abhinay · Cloudflare Pages, Workers &amp; D1</span>
+      <div class="footer-links">
+        <a href="https://github.com/Abhinay-028" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="admin.html">Admin Console</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/stats-core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Node / Wrangler
+node_modules/
+.wrangler/
+.dev.vars
+worker/.dev.vars
+worker/node_modules/
+worker/.wrangler/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local dumps & inspect artifacts
+debug_*.html
+debug_*.json
+*.log
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

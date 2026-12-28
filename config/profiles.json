@@ -1,0 +1,54 @@
+{
+  "player": {
+    "full_name": "Puranam Abhinay",
+    "display_name": "Puranam Abhinay",
+    "role": "Spinner",
+    "location": "Gajuwaka, Visakhapatnam",
+    "institution": "Raghu Engineering College \u2014 B.Tech CSE (AI & ML)",
+    "github_url": "https://github.com/Abhinay-028",
+    "notes": "CricHeroes accounts configured in /admin override this file automatically when SYNC_SECRET is set."
+  },
+  "defaults": {
+    "ball_type": "leather",
+    "level": "club",
+    "format": "T20"
+  },
+  "accounts": [
+    {
+      "id": "cricheroes_1",
+      "label": "Account 1",
+      "display_names": [
+        "Puranam Abhinay",
+        "Abhinay Puranam",
+        "Abhinay"
+      ],
+      "profile_url": "",
+      "matches_url": "",
+      "enabled": false
+    },
+    {
+      "id": "cricheroes_2",
+      "label": "Account 2",
+      "display_names": [
+        "Puranam Abhinay",
+        "Abhinay Puranam",
+        "Abhinay"
+      ],
+      "profile_url": "",
+      "matches_url": "",
+      "enabled": false
+    },
+    {
+      "id": "cricheroes_3",
+      "label": "Account 3",
+      "display_names": [
+        "Puranam Abhinay",
+        "Abhinay Puranam",
+        "Abhinay"
+      ],
+      "profile_url": "",
+      "matches_url": "",
+      "enabled": false
+    }
+  ]
+}
