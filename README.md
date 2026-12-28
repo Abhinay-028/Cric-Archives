@@ -1,12 +1,12 @@
-# CricArchives
+# Cric-Archives
 
-**CricArchives** is a full-stack cricket analytics platform and career archive built for competitive cricketers and personal portfolios. It automatically aggregates match statistics from multiple CricHeroes profiles, deduplicates overlapping records using configurable player aliases, and maintains a unified, verified career database with an integrated admin dashboard and match diary.
+**Cric-Archives** is a full-stack cricket analytics platform and career archive built for competitive cricketers and personal portfolios. It automatically aggregates match statistics from multiple CricHeroes profiles, deduplicates overlapping records using configurable player aliases, and maintains a unified, verified career database with an integrated admin dashboard and match diary.
 
 ---
 
-## Why CricArchives?
+## Why Cric-Archives?
 
-Competitive cricketers often end up with scattered scorecards across different tournaments, teams, and player profiles. CricArchives solves this by consolidating every match into a single, structured, and verifiable career record—built to showcase both on-field performance and clean, automated backend engineering.
+Competitive cricketers often end up with scattered scorecards across different tournaments, teams, and player profiles. CricArchives solves this by consolidating every match into a single, structured, and verifiable career record—built to show-case both on-field performance and clean, automated backend engineering.
 
 ## Key Features
 
@@ -54,7 +54,7 @@ Competitive cricketers often end up with scattered scorecards across different t
 ### 1. Clone the Repository
 ```bash
 git clone [https://github.com/Abhinay-028/CricArchives.git](https://github.com/Abhinay-028/CricArchives.git)
-cd CricArchives
+cd Cric-Archives
 ```
 
 ### 2. Configure Database & Worker
