@@ -7,7 +7,7 @@ compatibility_date = "2026-03-10"
 [vars]
 ALLOWED_ORIGINS = "*"
 GH_OWNER = "Abhinay-028"
-GH_REPO = "cricket-portfolio"
+GH_REPO = "CricArchives"
 GH_WORKFLOW = "sync_stats.yml"
 GH_BRANCH = "main"
 
@@ -16,7 +16,7 @@ GH_BRANCH = "main"
 [[d1_databases]]
 binding = "DB"
 database_name = "cricket-portfolio-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "c49f999b-bcae-44bd-b2bc-929f869b8d45"
 
 # Set these three encrypted secrets (do NOT put secrets in this file):
 #   npx wrangler secret put ADMIN_KEY

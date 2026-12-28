@@ -10,7 +10,7 @@
  * and print layout right away.
  */
 window.PORTFOLIO_CONFIG = {
-  API_BASE_URL: "",
+  API_BASE_URL: "https://cricket-portfolio-api.abhinaypuranam28.workers.dev",
   ENABLE_PREVIEW_FALLBACK: true,
-  REPO_URL: "https://github.com/Abhinay-028/cricket-portfolio",
+  REPO_URL: "https://github.com/Abhinay-028/CricArchives",
 };

@@ -17,7 +17,7 @@ import {
 function ghConfig(env) {
   return {
     owner: env.GH_OWNER || "Abhinay-028",
-    repo: env.GH_REPO || "cricket-portfolio",
+    repo: env.GH_REPO || "CricArchives",
     workflow: env.GH_WORKFLOW || "sync_stats.yml",
     branch: env.GH_BRANCH || "main",
   };
