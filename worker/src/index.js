@@ -539,7 +539,6 @@ async function handleTriggerSync(request, env, cors) {
       headers: ghHeaders(env),
       body: JSON.stringify({
         ref: branch,
-        return_run_details: true,
       }),
     }
   );
