@@ -100,6 +100,5 @@ MIT License — built for the cricket community and open for customization.
 
 ## Author
 
-**Puranam Abhinay**  
-B.Tech in Computer Science & Engineering (AI & ML) | Competitive Cricketer  
-[GitHub](https://github.com/Abhinay-028)
+**Abhinay**  
+
